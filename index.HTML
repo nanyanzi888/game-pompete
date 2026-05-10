@@ -1,0 +1,1784 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>镶嵌之美</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:'Microsoft YaHei','PingFang SC',sans-serif;
+    }
+
+    body{
+      min-height:100vh;
+      position:relative;
+      overflow-x:hidden;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      padding:20px;
+      background:
+        radial-gradient(1200px 700px at 50% 35%, rgba(255,248,225,0.95), rgba(247,236,208,0.96) 60%, rgba(238,222,190,0.98) 100%),
+        linear-gradient(180deg, #fff8e7 0%, #efe0bd 100%);
+      color:#3b2b1a;
+    }
+
+    .bg-ornate-frame{
+      position:fixed;
+      inset:14px;
+      border-radius:28px;
+      z-index:1;
+      pointer-events:none;
+      background:
+        linear-gradient(135deg, rgba(212,160,23,0.16), rgba(0,0,0,0) 35%),
+        linear-gradient(315deg, rgba(212,160,23,0.13), rgba(0,0,0,0) 38%);
+      box-shadow: inset 0 0 0 2px rgba(184,126,24,0.28), 0 20px 60px rgba(120,88,35,0.18);
+    }
+
+    .bg-ornate-frame::before{
+      content:"";
+      position:absolute;
+      inset:10px;
+      border-radius:22px;
+      box-shadow: inset 0 0 0 1px rgba(184,126,24,0.26);
+    }
+
+    .bg-ornate-jewel{
+      position:fixed;
+      width:22px;
+      height:22px;
+      border-radius:6px;
+      z-index:2;
+      pointer-events:none;
+      background:
+        radial-gradient(circle at 30% 30%, rgba(255,255,255,0.9), rgba(255,255,255,0) 40%),
+        linear-gradient(135deg, rgba(152,94,255,0.9), rgba(96,45,170,0.9));
+      box-shadow: 0 10px 25px rgba(120,88,35,0.22), inset 0 0 0 2px rgba(255,232,151,0.55);
+      transform: rotate(45deg);
+      opacity:0.85;
+    }
+
+    .j1{ top:24px; left:24px; }
+
+    .j2{
+      top:24px;
+      right:24px;
+      background:
+        radial-gradient(circle at 30% 30%, rgba(255,255,255,0.9), rgba(255,255,255,0) 40%),
+        linear-gradient(135deg, rgba(255,170,40,0.92), rgba(170,85,15,0.92));
+    }
+
+    .j3{
+      bottom:24px;
+      left:24px;
+      background:
+        radial-gradient(circle at 30% 30%, rgba(255,255,255,0.9), rgba(255,255,255,0) 40%),
+        linear-gradient(135deg, rgba(70,170,255,0.9), rgba(35,95,200,0.9));
+    }
+
+    .j4{ bottom:24px; right:24px; }
+
+    .game-container{
+      max-width:1400px;
+      width:100%;
+      background: rgba(255,252,242,0.88);
+      backdrop-filter: blur(10px);
+      border-radius:40px;
+      padding:30px;
+      box-shadow:0 25px 60px rgba(133,98,42,0.22);
+      border:1px solid rgba(184,126,24,0.34);
+      position:relative;
+      z-index:10;
+    }
+
+    #intro-screen{
+      text-align:center;
+      color:#3b2b1a;
+      padding:40px;
+      position:relative;
+    }
+
+    #intro-screen h1{
+      font-size:3.4rem;
+      color:#b77a13;
+      margin-bottom:14px;
+      letter-spacing:2px;
+      text-shadow: 0 6px 18px rgba(120,88,35,0.16);
+    }
+
+    #intro-screen .subtitle{
+      font-size:1.6rem;
+      color:#9c6812;
+      margin-bottom:18px;
+      letter-spacing:1px;
+      font-weight:bold;
+    }
+
+    #intro-screen .story{
+      max-width:900px;
+      margin:24px auto 30px;
+      background: rgba(255,255,255,0.64);
+      border-radius:30px;
+      padding:22px 26px;
+      font-size:1.18rem;
+      line-height:1.9;
+      text-align:center;
+      border:1px solid rgba(184,126,24,0.24);
+      color:#4a351d;
+    }
+
+    .btn{
+      padding:15px 40px;
+      font-size:1.25rem;
+      border:none;
+      border-radius:50px;
+      background: linear-gradient(45deg, #d89b22, #f5cf62);
+      color:#3b2b1a;
+      font-weight:bold;
+      cursor:pointer;
+      transition:0.3s;
+      border:2px solid rgba(255,255,255,0.75);
+      box-shadow: 0 18px 40px rgba(133,98,42,0.24);
+    }
+
+    .btn:hover{
+      transform:scale(1.05);
+      box-shadow:0 0 30px rgba(212,160,23,0.42);
+    }
+
+    .creator-mini-btn{
+      position:absolute;
+      right:20px;
+      bottom:16px;
+      padding:7px 12px;
+      font-size:0.78rem;
+      border-radius:999px;
+      border:1px solid rgba(184,126,24,0.35);
+      background:rgba(255,248,225,0.7);
+      color:#8a5d15;
+      cursor:pointer;
+      transition:0.2s;
+    }
+
+    .creator-mini-btn:hover{
+      background:rgba(245,207,98,0.28);
+      transform:translateY(-1px);
+    }
+
+    #game-screen{
+      display:none;
+    }
+
+    .game-header{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      color:#4a351d;
+      margin-bottom:20px;
+      background: rgba(255,255,255,0.62);
+      padding:15px 25px;
+      border-radius:30px;
+      border:1px solid rgba(184,126,24,0.24);
+    }
+
+    .level-title{
+      font-size:2rem;
+      color:#b77a13;
+      font-weight:bold;
+    }
+
+    .stats{
+      display:flex;
+      gap:30px;
+      font-size:1.15rem;
+    }
+
+    .stats i{
+      margin-right:8px;
+      color:#b77a13;
+    }
+
+    .game-area{
+      display:grid;
+      grid-template-columns: 1fr 320px;
+      gap:20px;
+    }
+
+    .canvas-area{
+      background: rgba(255,255,255,0.62);
+      border-radius:30px;
+      padding:20px;
+      border:1px solid rgba(184,126,24,0.24);
+    }
+
+    .canvas-header{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      color:#5a4223;
+      margin-bottom:15px;
+      gap:15px;
+      flex-wrap:wrap;
+    }
+
+    .grid-container{
+      position:relative;
+      background: rgba(255,250,237,0.88);
+      border-radius:20px;
+      padding:10px;
+      aspect-ratio:1;
+      border:1px solid rgba(184,126,24,0.14);
+    }
+
+    canvas{
+      width:100%;
+      height:100%;
+      display:block;
+      background: rgba(255,255,255,0.95);
+      border-radius:15px;
+      cursor: move;
+      box-shadow: inset 0 0 20px rgba(133,98,42,0.13);
+      touch-action:none;
+    }
+
+    .tools-area{
+      background: rgba(255,255,255,0.62);
+      border-radius:30px;
+      padding:20px;
+      color:#4a351d;
+      border:1px solid rgba(184,126,24,0.24);
+    }
+
+    .tools-title{
+      font-size:1.45rem;
+      color:#b77a13;
+      text-align:center;
+      margin-bottom:20px;
+      font-weight:bold;
+    }
+
+    .tool-btn{
+      width:100%;
+      padding:14px;
+      background: rgba(255,248,225,0.72);
+      border:1px solid rgba(184,126,24,0.22);
+      border-radius:15px;
+      color:#4a351d;
+      font-size:1.02rem;
+      font-weight:bold;
+      cursor:pointer;
+      transition:0.2s;
+      margin-bottom:12px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      gap:10px;
+    }
+
+    .tool-btn i{
+      color:#b77a13;
+    }
+
+    .tool-btn:hover,
+    .tool-btn.active,
+    .rotation-btn:hover,
+    .shape-btn:hover,
+    .rotation-btn.active,
+    .shape-btn.active{
+      background: rgba(245,207,98,0.26);
+      border-color:rgba(184,126,24,0.55);
+    }
+
+    .transform-section{
+      margin-bottom:18px;
+    }
+
+    .section-subtitle{
+      font-size:1.05rem;
+      color:#b77a13;
+      margin-bottom:12px;
+      padding-bottom:5px;
+      border-bottom:1px solid rgba(184,126,24,0.24);
+      font-weight:bold;
+    }
+
+    .rotation-buttons,
+    .shape-buttons{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:10px;
+      margin-bottom:12px;
+    }
+
+    .rotation-btn,
+    .shape-btn{
+      padding:12px 6px;
+      background: rgba(255,248,225,0.72);
+      border:1px solid rgba(184,126,24,0.22);
+      border-radius:12px;
+      color:#4a351d;
+      font-size:0.92rem;
+      cursor:pointer;
+      transition:0.2s;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      justify-content:center;
+      gap:6px;
+      text-align:center;
+      min-height:74px;
+    }
+
+    .rotation-btn i,
+    .shape-btn i{
+      font-size:1.12rem;
+      color:#b77a13;
+    }
+
+    .action-buttons{
+      display:flex;
+      flex-direction:column;
+      gap:12px;
+      margin-top:18px;
+    }
+
+    .action-btn{
+      padding:15px;
+      border:none;
+      border-radius:15px;
+      font-size:1.05rem;
+      font-weight:bold;
+      cursor:pointer;
+      transition:0.2s;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      gap:10px;
+    }
+
+    .action-btn.success{
+      background: linear-gradient(45deg, #59c97a, #2da95a);
+      color:white;
+    }
+
+    .action-btn.warning{
+      background: linear-gradient(45deg, #e07789, #c75265);
+      color:white;
+    }
+
+    .action-btn.info{
+      background: linear-gradient(45deg, #68bfe6, #4895cf);
+      color:white;
+    }
+
+    .small-btn{
+      padding:10px;
+      font-size:0.9rem;
+      border-radius:12px;
+    }
+
+    .button-row{
+      display:flex;
+      gap:10px;
+      margin-top:10px;
+    }
+
+    .button-row .action-btn{
+      flex:1;
+      padding:10px;
+      font-size:0.95rem;
+    }
+
+    .fragments-box{
+      display:flex;
+      justify-content:center;
+      gap:15px;
+      margin-top:20px;
+      padding:15px;
+      background: rgba(255,248,225,0.72);
+      border-radius:20px;
+      border:1px solid rgba(184,126,24,0.24);
+    }
+
+    .fragment{
+      width:50px;
+      height:70px;
+      background: rgba(255,255,255,0.72);
+      border:2px dashed rgba(184,126,24,0.72);
+      border-radius:10px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-size:1.5rem;
+      color:#8a5d15;
+      transition:0.3s;
+    }
+
+    .fragment.collected{
+      background: rgba(245,207,98,0.32);
+      border:2px solid rgba(184,126,24,0.9);
+      color:#b77a13;
+    }
+
+    .question-box{
+      background: rgba(255,248,225,0.72);
+      border-left:5px solid rgba(184,126,24,0.9);
+      border-radius:15px;
+      padding:20px;
+      margin-top:15px;
+      color:#4a351d;
+      border:1px solid rgba(184,126,24,0.22);
+    }
+
+    .question-text{
+      font-size:1.05rem;
+      margin-bottom:15px;
+      line-height:1.5;
+    }
+
+    .answer-input{
+      width:100%;
+      padding:12px;
+      background: rgba(255,255,255,0.95);
+      border:2px solid rgba(184,126,24,0.72);
+      border-radius:10px;
+      color:#2c3e50;
+      font-size:1rem;
+      margin-bottom:15px;
+    }
+
+    .hint-container{
+      display:flex;
+      justify-content:flex-end;
+      margin-bottom:10px;
+    }
+
+    .hint-btn-small{
+      padding:8px 15px;
+      background: rgba(245,207,98,0.24);
+      border:1px solid rgba(184,126,24,0.45);
+      border-radius:20px;
+      color:#4a351d;
+      font-size:0.9rem;
+      cursor:pointer;
+      display:flex;
+      align-items:center;
+      gap:5px;
+    }
+
+    .hint-btn-small i{
+      color:#b77a13;
+    }
+
+    .feedback{
+      padding:12px;
+      border-radius:8px;
+      margin-top:10px;
+      display:none;
+    }
+
+    .feedback.correct{
+      background: rgba(74,222,128,0.18);
+      border:1px solid #4ade80;
+      color:#166534;
+      display:block;
+    }
+
+    .feedback.incorrect{
+      background: rgba(239,68,68,0.14);
+      border:1px solid #ef4444;
+      color:#991b1b;
+      display:block;
+    }
+
+    #ending-screen{
+      display:none;
+      text-align:center;
+      color:#4a351d;
+      padding:40px;
+    }
+
+    #ending-screen h2{
+      font-size:2.6rem;
+      color:#b77a13;
+      margin-bottom:30px;
+    }
+
+    .achievement{
+      background: rgba(255,255,255,0.62);
+      border-radius:20px;
+      padding:30px;
+      margin:30px 0;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      gap:30px;
+      border:1px solid rgba(184,126,24,0.24);
+    }
+
+    .achievement-icon{
+      font-size:4rem;
+      color:#b77a13;
+    }
+
+    .achievement-text h3{
+      font-size:1.8rem;
+      color:#b77a13;
+      margin-bottom:10px;
+    }
+
+    .producer{
+      margin-top:25px;
+      font-size:1.25rem;
+      color:#8a5d15;
+      font-weight:bold;
+      letter-spacing:1px;
+    }
+
+    @media (max-width:1024px){
+      .game-area{
+        grid-template-columns:1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="bg-ornate-frame" aria-hidden="true"></div>
+  <div class="bg-ornate-jewel j1" aria-hidden="true"></div>
+  <div class="bg-ornate-jewel j2" aria-hidden="true"></div>
+  <div class="bg-ornate-jewel j3" aria-hidden="true"></div>
+  <div class="bg-ornate-jewel j4" aria-hidden="true"></div>
+
+  <div class="game-container">
+
+    <div id="intro-screen">
+      <h1>镶嵌之美</h1>
+      <div class="subtitle">四方连续纹样小游戏</div>
+      <div class="story">观察单位纹样，通过平移、旋转、翻折等方式，拼出美丽的四方连续纹样吧！</div>
+
+      <button class="btn" onclick="startGame()">
+        <i class="fas fa-play"></i> 开始挑战
+      </button>
+
+      <button class="creator-mini-btn" onclick="creatorChannel()">
+        制作者通道
+      </button>
+    </div>
+
+    <div id="game-screen">
+      <div class="game-header">
+        <div class="level-title" id="level-title">第一关</div>
+        <div class="stats">
+          <div><i class="fas fa-hourglass-half"></i> <span id="timer">180</span>秒</div>
+          <div><i class="fas fa-lightbulb"></i> 提示 <span id="hint-count">3</span>/3</div>
+        </div>
+      </div>
+
+      <div class="game-area">
+        <div class="canvas-area">
+          <div class="canvas-header">
+            <div id="canvas-tip-left" style="color:#9c6812;">
+              <i class="fas fa-mouse-pointer"></i> 直接拖拽移动图案
+            </div>
+            <div id="canvas-tip-right" style="color:#9c6812;">
+              <i class="fas fa-layer-group"></i> 点击图案可选中
+            </div>
+          </div>
+
+          <div class="grid-container">
+            <canvas id="pattern-canvas" width="600" height="600"></canvas>
+          </div>
+        </div>
+
+        <div class="tools-area">
+          <div class="tools-title">
+            <i class="fas fa-tools"></i> 工具箱
+          </div>
+
+          <div id="transform-tools">
+            <button id="move-btn" class="tool-btn active" onclick="useTool('move')">
+              <i class="fas fa-arrows-alt"></i> 平移
+            </button>
+
+            <div class="transform-section" id="shape-section">
+              <div class="section-subtitle">
+                <i class="fas fa-shapes"></i> 正多边形
+              </div>
+
+              <div class="shape-buttons">
+                <button class="shape-btn" data-shape="triangle" onclick="selectShape('triangle')">
+                  <i class="fas fa-play"></i> 正三角形
+                </button>
+
+                <button class="shape-btn" data-shape="square" onclick="selectShape('square')">
+                  <i class="fas fa-square"></i> 正方形
+                </button>
+
+                <button class="shape-btn" data-shape="pentagon" onclick="selectShape('pentagon')">
+                  <i class="fas fa-dice-d6"></i> 正五边形
+                </button>
+
+                <button class="shape-btn" data-shape="hexagon" onclick="selectShape('hexagon')">
+                  <i class="fas fa-certificate"></i> 正六边形
+                </button>
+              </div>
+            </div>
+
+            <div class="transform-section" id="rotation-section">
+              <div class="section-subtitle">
+                <i class="fas fa-sync-alt"></i> 旋转
+              </div>
+
+              <div class="rotation-buttons">
+                <button class="rotation-btn" data-rotate="rot60" onclick="useTool('rot60')">
+                  <i class="fas fa-redo-alt"></i> 旋转60°
+                </button>
+
+                <button class="rotation-btn" data-rotate="rot108" onclick="useTool('rot108')">
+                  <i class="fas fa-redo"></i> 旋转108°
+                </button>
+
+                <button class="rotation-btn" data-rotate="rot120" onclick="useTool('rot120')">
+                  <i class="fas fa-sync"></i> 旋转120°
+                </button>
+
+                <div style="opacity:0; pointer-events:none;"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="action-buttons">
+            <button class="action-btn success" onclick="checkLevel()">
+              <i class="fas fa-check-circle"></i> 完成！回答问题
+            </button>
+
+            <div class="button-row">
+              <button class="action-btn warning small-btn" onclick="undoLast()">
+                <i class="fas fa-undo"></i> 撤销
+              </button>
+
+              <button class="action-btn info small-btn" onclick="clearCanvas()">
+                <i class="fas fa-trash"></i> 清空
+              </button>
+            </div>
+          </div>
+
+          <div class="fragments-box">
+            <div id="frag1" class="fragment">
+              <i class="fas fa-puzzle-piece"></i>
+            </div>
+
+            <div id="frag2" class="fragment">
+              <i class="fas fa-puzzle-piece"></i>
+            </div>
+          </div>
+
+          <div id="question-box" class="question-box" style="display:none;">
+            <div id="question-text" class="question-text"></div>
+
+            <div class="hint-container">
+              <button class="hint-btn-small" onclick="showHint()">
+                <i class="fas fa-lightbulb"></i> 提示（<span id="hint-count-btn">3</span>）
+              </button>
+            </div>
+
+            <input type="text" id="answer-input" class="answer-input" />
+
+            <button class="action-btn success" onclick="submitAnswer()" style="width:100%;">
+              提交答案
+            </button>
+
+            <div id="feedback" class="feedback"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="ending-screen">
+      <h2><i class="fas fa-trophy"></i> 密铺之美</h2>
+
+      <div class="achievement">
+        <div class="achievement-icon">👑</div>
+        <div class="achievement-text">
+          <h3>密铺大师</h3>
+          <p>你成功完成了两关挑战，发现了正多边形密铺的秘密！</p>
+        </div>
+      </div>
+
+      <button class="btn" onclick="restartGame()">
+        <i class="fas fa-redo"></i> 再玩一次
+      </button>
+
+      <div class="producer">制作者：巫书画</div>
+    </div>
+  </div>
+
+  <script>
+    const TOTAL_TIME = 180;
+    const CREATOR_PASSWORD = '130422';
+
+    const gameState = {
+      level: 1,
+      hints: 3,
+      fragments: [false, false],
+      timer: TOTAL_TIME,
+      timerId: null,
+      patternInstances: [],
+      selectedTool: 'move',
+      selectedShape: 'triangle',
+      isDragging: false,
+      dragStartPosition: { x: 0, y: 0 },
+      activePatternIndex: null,
+      dragType: null
+    };
+
+    const GRID_SIZE = 40;
+    const TILE_HALF = 80;
+    const HIT_RADIUS = 92;
+    const EDGE_SNAP_THRESHOLD = 30;
+
+    let canvas, ctx;
+
+    const RAW_IMAGES = {
+      level1: new Image()
+    };
+
+    RAW_IMAGES.level1.src = "./level1.jpg";
+
+    const DRAW_SOURCES = {
+      L1: {
+        ready:false,
+        source:null
+      }
+    };
+
+    function creatorChannel(){
+      const pwd = prompt('请输入制作者通道密码：');
+
+      if (pwd === null) return;
+
+      if ((pwd || '').trim() === CREATOR_PASSWORD){
+        if (gameState.timerId){
+          clearInterval(gameState.timerId);
+        }
+
+        document.getElementById('intro-screen').style.display = 'none';
+        document.getElementById('ending-screen').style.display = 'none';
+        document.getElementById('game-screen').style.display = 'block';
+
+        gameState.fragments[0] = true;
+        document.getElementById('frag1').classList.add('collected');
+
+        loadLevel(2);
+        startTimer();
+
+        alert('密码正确，已进入第2关！');
+      } else {
+        alert('密码错误！');
+      }
+    }
+
+    function snapValue(v, step){
+      return Math.round(v / step) * step;
+    }
+
+    function snapInstance(inst){
+      if (gameState.level === 2){
+        snapToOtherShapeEdges(inst);
+        return;
+      }
+
+      inst.x = snapValue(inst.x, GRID_SIZE);
+      inst.y = snapValue(inst.y, GRID_SIZE);
+    }
+
+    function rebuildSourcesIfReady(){
+      if (RAW_IMAGES.level1.complete && RAW_IMAGES.level1.naturalWidth && !DRAW_SOURCES.L1.ready){
+        DRAW_SOURCES.L1.source = RAW_IMAGES.level1;
+        DRAW_SOURCES.L1.ready = true;
+      }
+    }
+
+    function drawFromSourceFactory(getSource){
+      return function(ctx, x, y, size){
+        const src = getSource();
+
+        if (!src){
+          ctx.save();
+          ctx.fillStyle = "rgba(91,142,194,0.35)";
+          ctx.fillRect(x - size, y - size, size * 2, size * 2);
+          ctx.strokeStyle = "rgba(212,160,23,0.6)";
+          ctx.lineWidth = 2;
+          ctx.strokeRect(x - size, y - size, size * 2, size * 2);
+          ctx.restore();
+          return;
+        }
+
+        ctx.save();
+
+        ctx.beginPath();
+        ctx.moveTo(x - size, y - size);
+        ctx.lineTo(x - size, y + size);
+        ctx.lineTo(x + size, y + size);
+        ctx.closePath();
+        ctx.clip();
+
+        ctx.imageSmoothingEnabled = true;
+        ctx.imageSmoothingQuality = "high";
+        ctx.drawImage(src, x - size, y - size, size * 2, size * 2);
+
+        ctx.restore();
+      };
+    }
+
+    function getShapeSides(shape){
+      if (shape === 'triangle') return 3;
+      if (shape === 'square') return 4;
+      if (shape === 'pentagon') return 5;
+      if (shape === 'hexagon') return 6;
+      return 3;
+    }
+
+    function getShapeRadius(shape){
+      if (shape === 'triangle') return 72;
+      if (shape === 'square') return 68;
+      if (shape === 'pentagon') return 70;
+      if (shape === 'hexagon') return 70;
+      return 70;
+    }
+
+    function getShapeRotation(shape, rotateDeg){
+      const angle = (rotateDeg || 0) * Math.PI / 180;
+
+      if (shape === 'triangle') return -Math.PI / 2 + angle;
+      if (shape === 'square') return Math.PI / 4 + angle;
+      if (shape === 'pentagon') return -Math.PI / 2 + angle;
+      if (shape === 'hexagon') return Math.PI / 6 + angle;
+
+      return angle;
+    }
+
+    function getPolygonVertices(inst){
+      const shape = inst.shape || 'triangle';
+      const sides = getShapeSides(shape);
+      const radius = getShapeRadius(shape);
+      const rotation = getShapeRotation(shape, inst.rotateDeg || 0);
+      const vertices = [];
+
+      for (let i = 0; i < sides; i++){
+        const angle = rotation + i * Math.PI * 2 / sides;
+
+        vertices.push({
+          x: inst.x + radius * Math.cos(angle),
+          y: inst.y + radius * Math.sin(angle)
+        });
+      }
+
+      return vertices;
+    }
+
+    function getPolygonEdges(inst){
+      const vertices = getPolygonVertices(inst);
+      const edges = [];
+
+      for (let i = 0; i < vertices.length; i++){
+        edges.push({
+          a: vertices[i],
+          b: vertices[(i + 1) % vertices.length]
+        });
+      }
+
+      return edges;
+    }
+
+    function edgeVector(edge){
+      return {
+        x: edge.b.x - edge.a.x,
+        y: edge.b.y - edge.a.y
+      };
+    }
+
+    function edgeLength(edge){
+      const v = edgeVector(edge);
+      return Math.hypot(v.x, v.y);
+    }
+
+    function angleOfEdge(edge){
+      const v = edgeVector(edge);
+      return Math.atan2(v.y, v.x);
+    }
+
+    function angleDiffAbs(a, b){
+      let d = Math.abs(a - b) % Math.PI;
+
+      if (d > Math.PI / 2){
+        d = Math.PI - d;
+      }
+
+      return d;
+    }
+
+    function edgeMid(edge){
+      return {
+        x: (edge.a.x + edge.b.x) / 2,
+        y: (edge.a.y + edge.b.y) / 2
+      };
+    }
+
+    function pointLineDistance(p, edge){
+      const A = edge.a;
+      const B = edge.b;
+
+      const vx = B.x - A.x;
+      const vy = B.y - A.y;
+      const wx = p.x - A.x;
+      const wy = p.y - A.y;
+
+      const len2 = vx * vx + vy * vy || 1;
+      const t = Math.max(0, Math.min(1, (wx * vx + wy * vy) / len2));
+
+      const proj = {
+        x: A.x + t * vx,
+        y: A.y + t * vy
+      };
+
+      return Math.hypot(p.x - proj.x, p.y - proj.y);
+    }
+
+    function snapToOtherShapeEdges(movingInst){
+      if (gameState.level !== 2) return;
+
+      const movingIndex = gameState.patternInstances.indexOf(movingInst);
+
+      if (movingIndex < 0) return;
+
+      let best = null;
+      const movingEdges = getPolygonEdges(movingInst);
+
+      for (let i = 0; i < gameState.patternInstances.length; i++){
+        if (i === movingIndex) continue;
+
+        const target = gameState.patternInstances[i];
+        const targetEdges = getPolygonEdges(target);
+
+        for (const me of movingEdges){
+          for (const te of targetEdges){
+            const lenDiff = Math.abs(edgeLength(me) - edgeLength(te));
+            const angleDiff = angleDiffAbs(angleOfEdge(me), angleOfEdge(te));
+
+            const meMid = edgeMid(me);
+            const teMid = edgeMid(te);
+
+            const midDist = Math.hypot(meMid.x - teMid.x, meMid.y - teMid.y);
+            const lineDist = pointLineDistance(meMid, te);
+
+            if (
+              lenDiff < 22 &&
+              angleDiff < 0.25 &&
+              midDist < EDGE_SNAP_THRESHOLD &&
+              lineDist < EDGE_SNAP_THRESHOLD
+            ){
+              const dx = teMid.x - meMid.x;
+              const dy = teMid.y - meMid.y;
+              const score = midDist + lineDist + lenDiff + angleDiff * 80;
+
+              if (!best || score < best.score){
+                best = {
+                  dx,
+                  dy,
+                  score
+                };
+              }
+            }
+          }
+        }
+      }
+
+      if (best){
+        movingInst.x += best.dx;
+        movingInst.y += best.dy;
+      }
+    }
+
+    function drawRegularPolygon(ctx, inst, selected){
+      const shape = inst.shape || 'triangle';
+      const sides = getShapeSides(shape);
+      const radius = getShapeRadius(shape);
+      const rotation = getShapeRotation(shape, inst.rotateDeg || 0);
+
+      let fillColor = 'rgba(255,189,89,0.72)';
+
+      if (shape === 'square'){
+        fillColor = 'rgba(105,190,255,0.72)';
+      }
+
+      if (shape === 'pentagon'){
+        fillColor = 'rgba(190,145,255,0.72)';
+      }
+
+      if (shape === 'hexagon'){
+        fillColor = 'rgba(111,214,145,0.72)';
+      }
+
+      ctx.save();
+      ctx.beginPath();
+
+      for (let i = 0; i < sides; i++){
+        const angle = rotation + i * Math.PI * 2 / sides;
+        const px = inst.x + radius * Math.cos(angle);
+        const py = inst.y + radius * Math.sin(angle);
+
+        if (i === 0){
+          ctx.moveTo(px, py);
+        } else {
+          ctx.lineTo(px, py);
+        }
+      }
+
+      ctx.closePath();
+      ctx.fillStyle = fillColor;
+      ctx.fill();
+
+      ctx.lineWidth = 3;
+      ctx.strokeStyle = 'rgba(120,78,18,0.85)';
+      ctx.stroke();
+
+      if (selected){
+        ctx.beginPath();
+
+        for (let i = 0; i < sides; i++){
+          const angle = rotation + i * Math.PI * 2 / sides;
+          const px = inst.x + radius * Math.cos(angle);
+          const py = inst.y + radius * Math.sin(angle);
+
+          if (i === 0){
+            ctx.moveTo(px, py);
+          } else {
+            ctx.lineTo(px, py);
+          }
+        }
+
+        ctx.closePath();
+        ctx.lineJoin = 'round';
+        ctx.lineWidth = 8;
+        ctx.strokeStyle = "rgba(212,160,23,1)";
+        ctx.shadowColor = "rgba(212,160,23,0.9)";
+        ctx.shadowBlur = 18;
+        ctx.stroke();
+
+        ctx.shadowBlur = 0;
+        ctx.lineWidth = 2;
+        ctx.strokeStyle = "rgba(255,248,190,0.98)";
+        ctx.stroke();
+      }
+
+      ctx.restore();
+    }
+
+    function drawLevel1Pattern(ctx, inst, index){
+      const pattern = drawFromSourceFactory(() => DRAW_SOURCES.L1.ready ? DRAW_SOURCES.L1.source : null);
+
+      ctx.save();
+      pattern(ctx, inst.x, inst.y, TILE_HALF);
+
+      if (gameState.activePatternIndex === index){
+        ctx.save();
+        ctx.translate(inst.x, inst.y);
+        drawGoldFrameForCurrentLevel(TILE_HALF);
+        ctx.restore();
+      }
+
+      ctx.restore();
+    }
+
+    function drawGoldFrameForCurrentLevel(size){
+      ctx.save();
+      ctx.beginPath();
+      ctx.moveTo(-size, -size);
+      ctx.lineTo(-size, size);
+      ctx.lineTo(size, size);
+      ctx.closePath();
+      ctx.lineWidth = 6;
+      ctx.strokeStyle = "rgba(184,126,24,0.98)";
+      ctx.shadowColor = "rgba(212,160,23,0.7)";
+      ctx.shadowBlur = 16;
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    function normalizeText(s){
+      return (s || '')
+        .toLowerCase()
+        .replaceAll('，',',')
+        .replaceAll('、',',')
+        .replaceAll('；',',')
+        .replaceAll('。','')
+        .replaceAll(' ', '')
+        .trim();
+    }
+
+    function normalizeTransformAnsList(s){
+      const t = normalizeText(s);
+      const set = new Set();
+
+      if (t.includes('平移')) set.add('平移');
+      if (t.includes('旋转')) set.add('旋转');
+      if (t.includes('翻折') || t.includes('翻转')) set.add('翻折');
+
+      return set;
+    }
+
+    function normalizeTessellationAnsList(s){
+      const t = normalizeText(s);
+      const set = new Set();
+
+      if (t.includes('三角形') || t.includes('正三角形') || t.includes('等边三角形')) set.add('正三角形');
+      if (t.includes('正方形') || t.includes('方形') || t.includes('四边形')) set.add('正方形');
+      if (t.includes('六边形') || t.includes('正六边形')) set.add('正六边形');
+
+      return set;
+    }
+
+    const levelData = {
+      1: {
+        title: '第一关：单位纹样变换',
+        mode: 'pattern',
+        question: '单位纹样需要通过哪些变换方式才能组成连续纹样？（任写两个即可）',
+        hint: '常见的变换有：平移、旋转、翻折。',
+        answerCheck: (ans) => {
+          const a = normalizeTransformAnsList(ans);
+          let count = 0;
+
+          ['平移','旋转','翻折'].forEach(k => {
+            if (a.has(k)) count++;
+          });
+
+          return count >= 2;
+        }
+      },
+
+      2: {
+        title: '第二关：正多边形密铺探索',
+        mode: 'polygon',
+        question: '通过尝试，你发现哪些正多边形可以单独密铺？（任意写出两个即可）',
+        hint: '可以单独无缝密铺的有：正三角形、正方形、正六边形。正五边形不可以单独密铺。',
+        answerCheck: (ans) => {
+          const a = normalizeTessellationAnsList(ans);
+          let count = 0;
+
+          ['正三角形','正方形','正六边形'].forEach(k => {
+            if (a.has(k)) count++;
+          });
+
+          return count >= 2;
+        }
+      }
+    };
+
+    window.onload = function(){
+      canvas = document.getElementById('pattern-canvas');
+      ctx = canvas.getContext('2d');
+
+      canvas.addEventListener('mousedown', handleMouseDown);
+      canvas.addEventListener('mousemove', handleMouseMove);
+      canvas.addEventListener('mouseup', handleMouseUp);
+      canvas.addEventListener('mouseleave', handleMouseUp);
+
+      canvas.addEventListener('touchstart', handleTouchStart, { passive:false });
+      canvas.addEventListener('touchmove', handleTouchMove, { passive:false });
+      canvas.addEventListener('touchend', handleTouchEnd);
+
+      RAW_IMAGES.level1.onload = () => {
+        rebuildSourcesIfReady();
+        drawGrid();
+      };
+
+      RAW_IMAGES.level1.onerror = () => {
+        console.warn("level1.jpg 加载失败，将显示占位纹样。");
+      };
+
+      rebuildSourcesIfReady();
+      loadLevel(1);
+      drawGrid();
+      syncToolUI();
+    };
+
+    function startGame(){
+      document.getElementById('intro-screen').style.display = 'none';
+      document.getElementById('game-screen').style.display = 'block';
+      document.getElementById('ending-screen').style.display = 'none';
+
+      gameState.fragments = [false, false];
+
+      document.getElementById('frag1').classList.remove('collected');
+      document.getElementById('frag2').classList.remove('collected');
+
+      loadLevel(1);
+      drawGrid();
+      startTimer();
+    }
+
+    function configureToolsForLevel(){
+      const level = gameState.level;
+
+      const shapeSection = document.getElementById('shape-section');
+      const rotationSection = document.getElementById('rotation-section');
+
+      if (level === 1){
+        shapeSection.style.display = 'none';
+        rotationSection.style.display = 'none';
+
+        document.getElementById('canvas-tip-left').innerHTML =
+          '<i class="fas fa-mouse-pointer"></i> 直接拖拽移动图案';
+
+        document.getElementById('canvas-tip-right').innerHTML =
+          '<i class="fas fa-layer-group"></i> 第1关：点击“平移”复制单位纹样';
+      } else {
+        shapeSection.style.display = 'block';
+        rotationSection.style.display = 'block';
+
+        document.getElementById('canvas-tip-left').innerHTML =
+          '<i class="fas fa-magnet"></i> 拖动图形靠近其他图形边，会自动吸附';
+
+        document.getElementById('canvas-tip-right').innerHTML =
+          '<i class="fas fa-search"></i> 金边图形为当前选中图形';
+      }
+    }
+
+    function selectShape(shape){
+      if (gameState.level !== 2) return;
+
+      gameState.selectedShape = shape;
+      syncToolUI();
+    }
+
+    function useTool(tool){
+      gameState.selectedTool = tool;
+      syncToolUI();
+
+      if (tool === 'move'){
+        spawnByTool('move');
+      }
+
+      if (tool === 'rot60'){
+        spawnByTool('rotate', 60);
+      }
+
+      if (tool === 'rot108'){
+        spawnByTool('rotate', 108);
+      }
+
+      if (tool === 'rot120'){
+        spawnByTool('rotate', 120);
+      }
+    }
+
+    function syncToolUI(){
+      const mb = document.getElementById('move-btn');
+
+      if (mb){
+        mb.classList.toggle('active', gameState.selectedTool === 'move');
+      }
+
+      document.querySelectorAll('.rotation-btn').forEach(b => {
+        const key = b.getAttribute('data-rotate');
+        b.classList.toggle('active', key === gameState.selectedTool);
+      });
+
+      document.querySelectorAll('.shape-btn').forEach(b => {
+        const key = b.getAttribute('data-shape');
+        b.classList.toggle('active', key === gameState.selectedShape);
+      });
+    }
+
+    function normAngle(deg){
+      return ((deg % 360) + 360) % 360;
+    }
+
+    function getBaseForSpawn(){
+      if (
+        gameState.activePatternIndex !== null &&
+        gameState.activePatternIndex >= 0 &&
+        gameState.activePatternIndex < gameState.patternInstances.length
+      ){
+        return gameState.patternInstances[gameState.activePatternIndex];
+      }
+
+      if (gameState.patternInstances.length > 0){
+        return gameState.patternInstances[gameState.patternInstances.length - 1];
+      }
+
+      return null;
+    }
+
+    function getOutwardNeighborPosition(baseInst, shape, rotateDeg){
+      const sides = getShapeSides(shape);
+      const radius = getShapeRadius(shape);
+      const apothem = radius * Math.cos(Math.PI / sides);
+      const rotation = getShapeRotation(shape, rotateDeg || 0);
+
+      const edgeIndex = 0;
+      const a1 = rotation + edgeIndex * Math.PI * 2 / sides;
+      const a2 = rotation + (edgeIndex + 1) * Math.PI * 2 / sides;
+
+      const mx = (Math.cos(a1) + Math.cos(a2)) / 2;
+      const my = (Math.sin(a1) + Math.sin(a2)) / 2;
+
+      const len = Math.hypot(mx, my) || 1;
+      const nx = mx / len;
+      const ny = my / len;
+
+      return {
+        x: baseInst.x + nx * apothem * 2,
+        y: baseInst.y + ny * apothem * 2
+      };
+    }
+
+    function spawnByTool(type, rotateAmount = 0){
+      if (gameState.level === 1){
+        const baseInst = getBaseForSpawn() || {
+          x: 240,
+          y: 240
+        };
+
+        const inst = {
+          x: baseInst.x + 160,
+          y: baseInst.y,
+          transform: {
+            rotateDeg: 0,
+            flipH: false,
+            flipV: false,
+            flipD1:false
+          }
+        };
+
+        if (inst.x > 520){
+          inst.x = 240;
+          inst.y += 160;
+        }
+
+        if (inst.y > 520){
+          inst.y = 320;
+        }
+
+        snapInstance(inst);
+
+        gameState.patternInstances.push(inst);
+        gameState.activePatternIndex = gameState.patternInstances.length - 1;
+        drawGrid();
+        return;
+      }
+
+      if (gameState.level === 2){
+        const baseInst = getBaseForSpawn();
+
+        let x = 300;
+        let y = 300;
+        let deg = 0;
+        let shape = gameState.selectedShape;
+
+        if (baseInst){
+          shape = baseInst.shape || gameState.selectedShape;
+          deg = baseInst.rotateDeg || 0;
+
+          if (type === 'rotate'){
+            deg = normAngle(deg + rotateAmount);
+          }
+
+          const pos = getOutwardNeighborPosition(baseInst, shape, deg);
+          x = pos.x;
+          y = pos.y;
+        } else {
+          if (type === 'rotate'){
+            deg = normAngle(deg + rotateAmount);
+          }
+        }
+
+        const inst = {
+          x,
+          y,
+          shape,
+          rotateDeg: deg
+        };
+
+        gameState.patternInstances.push(inst);
+
+        gameState.activePatternIndex = gameState.patternInstances.length - 1;
+
+        snapToOtherShapeEdges(inst);
+
+        drawGrid();
+      }
+    }
+
+    function drawGrid(){
+      if (!ctx) return;
+
+      ctx.clearRect(0, 0, 600, 600);
+
+      ctx.strokeStyle = 'rgba(120,88,35,0.08)';
+      ctx.lineWidth = 1;
+
+      for (let i = 0; i <= 600; i += GRID_SIZE){
+        ctx.beginPath();
+        ctx.moveTo(i, 0);
+        ctx.lineTo(i, 600);
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.moveTo(0, i);
+        ctx.lineTo(600, i);
+        ctx.stroke();
+      }
+
+      if (gameState.level === 2 && gameState.patternInstances.length === 0){
+        ctx.save();
+        ctx.fillStyle = 'rgba(156,104,18,0.65)';
+        ctx.font = 'bold 24px Microsoft YaHei';
+        ctx.textAlign = 'center';
+        ctx.fillText('请选择一种正多边形，然后点击“平移”生成图形', 300, 285);
+        ctx.font = '18px Microsoft YaHei';
+        ctx.fillText('拖动图形靠近其他图形边，会自动吸附到边上', 300, 322);
+        ctx.restore();
+      }
+
+      gameState.patternInstances.forEach((inst, index) => {
+        if (gameState.level === 1){
+          drawLevel1Pattern(ctx, inst, index);
+        } else {
+          drawRegularPolygon(ctx, inst, gameState.activePatternIndex === index);
+        }
+      });
+    }
+
+    function getCanvasXY(clientX, clientY){
+      const rect = canvas.getBoundingClientRect();
+
+      return {
+        x: (clientX - rect.left) * (canvas.width / rect.width),
+        y: (clientY - rect.top) * (canvas.height / rect.height)
+      };
+    }
+
+    function handleMouseDown(e){
+      e.preventDefault();
+      const p = getCanvasXY(e.clientX, e.clientY);
+      startDrag(p.x, p.y);
+    }
+
+    function handleMouseMove(e){
+      if (!gameState.isDragging) return;
+
+      e.preventDefault();
+      const p = getCanvasXY(e.clientX, e.clientY);
+      doDrag(p.x, p.y);
+    }
+
+    function handleMouseUp(){
+      endDrag();
+    }
+
+    function handleTouchStart(e){
+      e.preventDefault();
+      const t = e.touches[0];
+      const p = getCanvasXY(t.clientX, t.clientY);
+      startDrag(p.x, p.y);
+    }
+
+    function handleTouchMove(e){
+      if (!gameState.isDragging) return;
+
+      e.preventDefault();
+      const t = e.touches[0];
+      const p = getCanvasXY(t.clientX, t.clientY);
+      doDrag(p.x, p.y);
+    }
+
+    function handleTouchEnd(e){
+      e.preventDefault();
+      endDrag();
+    }
+
+    function startDrag(x, y){
+      for (let i = gameState.patternInstances.length - 1; i >= 0; i--){
+        const inst = gameState.patternInstances[i];
+
+        if (Math.hypot(x - inst.x, y - inst.y) < HIT_RADIUS){
+          gameState.activePatternIndex = i;
+          gameState.dragType = 'pattern';
+          gameState.isDragging = true;
+          gameState.dragStartPosition = { x, y };
+          drawGrid();
+          return;
+        }
+      }
+
+      gameState.activePatternIndex = null;
+      drawGrid();
+    }
+
+    function doDrag(x, y){
+      const dx = x - gameState.dragStartPosition.x;
+      const dy = y - gameState.dragStartPosition.y;
+
+      if (gameState.dragType === 'pattern' && gameState.activePatternIndex !== null){
+        gameState.patternInstances[gameState.activePatternIndex].x += dx;
+        gameState.patternInstances[gameState.activePatternIndex].y += dy;
+
+        gameState.dragStartPosition = { x, y };
+        drawGrid();
+      }
+    }
+
+    function endDrag(){
+      if (gameState.isDragging){
+        if (gameState.dragType === 'pattern' && gameState.activePatternIndex !== null){
+          snapInstance(gameState.patternInstances[gameState.activePatternIndex]);
+        }
+
+        drawGrid();
+      }
+
+      gameState.isDragging = false;
+      gameState.dragType = null;
+    }
+
+    function loadLevel(level){
+      gameState.level = level;
+      gameState.hints = 3;
+      gameState.activePatternIndex = null;
+      gameState.isDragging = false;
+      gameState.dragType = null;
+      gameState.selectedTool = 'move';
+      gameState.selectedShape = 'triangle';
+
+      document.getElementById('level-title').innerHTML = levelData[level].title;
+      document.getElementById('hint-count').innerHTML = '3';
+      document.getElementById('hint-count-btn').innerHTML = '3';
+      document.getElementById('question-box').style.display = 'none';
+      document.getElementById('feedback').style.display = 'none';
+
+      configureToolsForLevel();
+
+      if (level === 1){
+        const base = {
+          x: 6 * GRID_SIZE,
+          y: 6 * GRID_SIZE,
+          transform: {
+            rotateDeg: 0,
+            flipH: false,
+            flipV: false,
+            flipD1:false
+          },
+          isBase: true
+        };
+
+        snapInstance(base);
+        gameState.patternInstances = [base];
+      } else {
+        gameState.patternInstances = [];
+      }
+
+      syncToolUI();
+      drawGrid();
+    }
+
+    function has2x2Block(instances){
+      const step = 2 * TILE_HALF;
+
+      const pts = instances.map(p => [
+        snapValue(p.x, step),
+        snapValue(p.y, step)
+      ]);
+
+      const set = new Set(pts.map(([x,y]) => `${x},${y}`));
+
+      for (const [x,y] of pts){
+        if (
+          set.has(`${x},${y}`) &&
+          set.has(`${x+step},${y}`) &&
+          set.has(`${x},${y+step}`) &&
+          set.has(`${x+step},${y+step}`)
+        ){
+          return true;
+        }
+      }
+
+      return false;
+    }
+
+    function checkLevel(){
+      if (gameState.level === 1){
+        if (gameState.patternInstances.length < 4){
+          alert('❌ 至少需要放置4个图案，含基础图案，才能完成密铺！');
+          return;
+        }
+
+        if (!has2x2Block(gameState.patternInstances)){
+          alert('❌ 需要拼成一个完整的大正方形。');
+          return;
+        }
+      }
+
+      if (gameState.level === 2){
+        if (gameState.patternInstances.length < 3){
+          alert('请先选择正多边形，并生成几个图形进行观察。');
+          return;
+        }
+      }
+
+      document.getElementById('question-text').innerHTML = levelData[gameState.level].question;
+      document.getElementById('answer-input').value = '';
+      document.getElementById('feedback').style.display = 'none';
+      document.getElementById('question-box').style.display = 'block';
+    }
+
+    function submitAnswer(){
+      const raw = document.getElementById('answer-input').value || '';
+      const correct = !!levelData[gameState.level].answerCheck(raw);
+      const fb = document.getElementById('feedback');
+
+      if (correct){
+        fb.className = 'feedback correct';
+
+        if (gameState.level === 1){
+          fb.innerHTML = '✅ 正确！获得第1枚镶嵌碎片，即将进入第2关！';
+
+          gameState.fragments[0] = true;
+          document.getElementById('frag1').classList.add('collected');
+
+          setTimeout(() => {
+            loadLevel(2);
+          }, 1000);
+        } else {
+          fb.innerHTML = '✅ 正确！正三角形、正方形、正六边形可以单独密铺！';
+
+          gameState.fragments[1] = true;
+          document.getElementById('frag2').classList.add('collected');
+
+          setTimeout(() => {
+            document.getElementById('game-screen').style.display = 'none';
+            document.getElementById('ending-screen').style.display = 'block';
+
+            if (gameState.timerId){
+              clearInterval(gameState.timerId);
+            }
+          }, 900);
+        }
+      } else {
+        fb.className = 'feedback incorrect';
+
+        if (gameState.level === 2){
+          fb.innerHTML = '❌ 再想想：正五边形不能单独密铺。';
+        } else {
+          fb.innerHTML = '❌ 答案不正确，再试试！';
+        }
+      }
+
+      fb.style.display = 'block';
+    }
+
+    function showHint(){
+      if (gameState.hints <= 0){
+        alert('⚠️ 提示次数已用完！');
+        return;
+      }
+
+      gameState.hints--;
+
+      document.getElementById('hint-count').innerHTML = gameState.hints;
+      document.getElementById('hint-count-btn').innerHTML = gameState.hints;
+
+      alert('💡 ' + levelData[gameState.level].hint);
+    }
+
+    function undoLast(){
+      if (gameState.level === 1){
+        if (gameState.patternInstances.length > 1){
+          gameState.patternInstances.pop();
+          gameState.activePatternIndex = gameState.patternInstances.length - 1;
+          drawGrid();
+        }
+      } else {
+        if (gameState.patternInstances.length > 0){
+          gameState.patternInstances.pop();
+
+          if (gameState.patternInstances.length > 0){
+            gameState.activePatternIndex = gameState.patternInstances.length - 1;
+          } else {
+            gameState.activePatternIndex = null;
+          }
+
+          drawGrid();
+        }
+      }
+    }
+
+    function clearCanvas(){
+      if (gameState.patternInstances.length <= 0){
+        return;
+      }
+
+      if (confirm('确定要清空所有图案吗？')){
+        if (gameState.level === 1){
+          gameState.patternInstances = [gameState.patternInstances[0]];
+          gameState.activePatternIndex = 0;
+        } else {
+          gameState.patternInstances = [];
+          gameState.activePatternIndex = null;
+        }
+
+        drawGrid();
+      }
+    }
+
+    function startTimer(){
+      if (gameState.timerId){
+        clearInterval(gameState.timerId);
+      }
+
+      gameState.timer = TOTAL_TIME;
+      document.getElementById('timer').innerHTML = gameState.timer;
+
+      gameState.timerId = setInterval(() => {
+        gameState.timer--;
+        document.getElementById('timer').innerHTML = gameState.timer;
+
+        if (gameState.timer <= 0){
+          clearInterval(gameState.timerId);
+          alert('⏰ 时间到！重新开始');
+          location.reload();
+        }
+      }, 1000);
+    }
+
+    function restartGame(){
+      document.getElementById('ending-screen').style.display = 'none';
+      document.getElementById('intro-screen').style.display = 'block';
+      document.getElementById('game-screen').style.display = 'none';
+
+      gameState.hints = 3;
+      gameState.fragments = [false, false];
+
+      document.getElementById('hint-count').innerHTML = '3';
+      document.getElementById('hint-count-btn').innerHTML = '3';
+
+      document.querySelectorAll('.fragment').forEach(el => {
+        el.classList.remove('collected');
+      });
+
+      if (gameState.timerId){
+        clearInterval(gameState.timerId);
+      }
+
+      loadLevel(1);
+    }
+  </script>
+</body>
+</html>
